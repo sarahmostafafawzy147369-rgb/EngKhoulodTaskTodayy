@@ -1,0 +1,53 @@
+﻿@model IEnumerable<MyTask>
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+@* @<h1>Details</h1@ *@
+
+<p>
+    <a asp-action="CreateTaskK" asp-route-Id="@ViewBag.ProjectId">Create New Task</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                Title
+            </th>
+            <th>
+                Description
+            </th>
+            <th>
+                ProjectName
+            </th>
+            <th>
+                MemberName
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                    @item.Title
+            </td>
+            <td>
+                    @item.Description
+            </td>
+            <td>
+                @item.Project.Description
+            </td>
+            <td>
+                <a asp-action="MemberData" asp-route-Id="@item.MemberID" >@item.Members.Name</a>
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
